@@ -410,6 +410,25 @@ section.dark{background:var(--ink);color:#fff}
 @media (max-width:640px){.match,.kw{grid-template-columns:1fr} .ba{grid-template-columns:1fr} .ba .arw{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
 /* print / PDF: every slide on its own page, everything visible (no hidden reveal states) */
+.ba .dk .im{position:relative}
+.v3d{position:absolute;right:12px;bottom:12px;z-index:2;background:rgba(8,8,8,.74);color:#f1e2bf;border:1px solid var(--gold);font:600 11px/1 var(--sans);letter-spacing:.12em;padding:10px 13px;cursor:pointer;backdrop-filter:blur(4px);transition:background .2s,border-color .2s}
+.v3d:hover{background:var(--garnet);border-color:var(--garnet);color:#fff}
+body.v3d-open{overflow:hidden}
+#v3m{position:fixed;inset:0;z-index:200;background:#070707;display:none}
+body.v3d-open #v3m{display:block}
+#v3m .stage{position:absolute;inset:0;cursor:grab}
+#v3m .stage:active{cursor:grabbing}
+#v3m .stage canvas{display:block}
+#v3m .bar{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:18px 22px;color:#eee;pointer-events:none;background:linear-gradient(#070707cc,transparent)}
+#v3m .bar>*{pointer-events:auto}
+#v3m .t{font-family:var(--display);font-size:22px;letter-spacing:.08em;margin-right:auto}
+#v3m .t small{display:block;font:600 10px/1.6 var(--sans);letter-spacing:.2em;color:var(--gold)}
+#v3m .bar button{background:transparent;color:#ddd;border:1px solid #555;font:600 11px/1 var(--sans);letter-spacing:.1em;padding:9px 12px;cursor:pointer}
+#v3m .bar button:hover,#v3m .bar button.on{border-color:var(--gold);color:var(--gold)}
+#v3m .hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:2;color:#9a9a9a;font-size:12px;letter-spacing:.06em;white-space:nowrap;pointer-events:none}
+#v3m .ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8a8a8a;font-size:13px;letter-spacing:.1em;z-index:1}
+@media (max-width:640px){#v3m .t{font-size:16px} #v3m .bar{flex-wrap:wrap} #v3m .hint{font-size:11px}}
+@media print{.v3d,#v3m{display:none!important}}
 @media print{
   @page{size:1600px 900px;margin:0}
   html{scroll-snap-type:none}
@@ -419,6 +438,7 @@ section.dark{background:var(--ink);color:#fff}
   .rv{opacity:1!important;transform:none!important;transition:none!important}
 }
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
 
@@ -835,7 +855,7 @@ section.dark{background:var(--ink);color:#fff}
 <section class="s" id="d1">
   <div class="head"><span class="lbl">IV · Design 01 — 디자인 박지성 23102090</span><h2>FINESTRA NOTTURNA · 밤의 창 펜던트</h2></div>
   <div class="ds v2">
-    <div class="ba rv"><figure><div class="im"><img src="assets/img/d1_finestra.png" alt=""></div><figcaption>BEFORE · 디자인 일러스트</figcaption></figure><span class="arw">→</span><figure class="dk"><div class="im"><img src="assets/img/r1_finestra.jpg" alt=""></div><figcaption><b>AFTER</b> · 3D 렌더링(실사 시뮬레이션)</figcaption></figure></div>
+    <div class="ba rv"><figure><div class="im"><img src="assets/img/d1_finestra.png" alt=""></div><figcaption>BEFORE · 디자인 일러스트</figcaption></figure><span class="arw">→</span><figure class="dk"><div class="im"><img src="assets/img/r1_finestra.jpg" alt=""><button class="v3d" type="button" data-d="1" data-n="D1 FINESTRA NOTTURNA">⟲ 3D 회전 · 확대</button></div><figcaption><b>AFTER</b> · 3D 렌더링(실사 시뮬레이션)</figcaption></figure></div>
     <div>
       <h6 class="lbl">Codici · 적용한 Codes (영감은 앞 장 매핑 참고)</h6>
       <div class="codes-ap rv"><div><b>CODE 02 TRAFORO</b>블랙 로듐 튤레 — 셀당 5회 이상 손으로</div><div><b>CODE 01 INCISIONE</b>옐로우 골드 리가토 프레임</div><div><b>CODE 05 FORMA</b>오페라 로제트 → 장미창</div><div><b>CODE 04 CONTRASTO</b>블랙 × 골드, 다이아는 빛의 점</div></div>
@@ -867,7 +887,7 @@ section.dark{background:var(--ink);color:#fff}
 <section class="s" id="d2">
   <div class="head"><span class="lbl">IV · Design 02 — 디자인 박재광 20102337</span><h2>MEMENTO ETERNELLE · 기억의 영원 링</h2></div>
   <div class="ds v2">
-    <div class="ba rv"><figure><div class="im"><img src="assets/img/d2_memento.png" alt=""></div><figcaption>BEFORE · 디자인 일러스트</figcaption></figure><span class="arw">→</span><figure class="dk"><div class="im"><img src="assets/img/r2_memento.jpg" alt=""></div><figcaption><b>AFTER</b> · 3D 렌더링(실사 시뮬레이션)</figcaption></figure></div>
+    <div class="ba rv"><figure><div class="im"><img src="assets/img/d2_memento.png" alt=""></div><figcaption>BEFORE · 디자인 일러스트</figcaption></figure><span class="arw">→</span><figure class="dk"><div class="im"><img src="assets/img/r2_memento.jpg" alt=""><button class="v3d" type="button" data-d="2" data-n="D2 MEMENTO ETERNELLE">⟲ 3D 회전 · 확대</button></div><figcaption><b>AFTER</b> · 3D 렌더링(실사 시뮬레이션)</figcaption></figure></div>
     <div>
       <h6 class="lbl">Codici · 적용한 Codes (영감은 앞 장 매핑 참고)</h6>
       <div class="codes-ap rv"><div><b>CODE 01 INCISIONE</b>세그리나토 밴드 · 모델라토 아이비 · 핸드 각인</div><div><b>CODE 05 FORMA</b>이터넬레의 원</div><div><b>CODE 04 CONTRASTO</b>블랙 무광 × 골드 폴리싱 림</div></div>
@@ -899,7 +919,7 @@ section.dark{background:var(--ink);color:#fff}
 <section class="s" id="d3">
   <div class="head"><span class="lbl">IV · Design 03 — 디자인 성수민 23102093</span><h2>PIZZO NERO · 검은 레이스 초커</h2></div>
   <div class="ds v2">
-    <div class="ba rv"><figure><div class="im"><img src="assets/img/d3_pizzo.png" alt=""></div><figcaption>BEFORE · 디자인 일러스트</figcaption></figure><span class="arw">→</span><figure class="dk"><div class="im"><img src="assets/img/r3_pizzo.jpg" alt=""></div><figcaption><b>AFTER</b> · 3D 렌더링(실사 시뮬레이션)</figcaption></figure></div>
+    <div class="ba rv"><figure><div class="im"><img src="assets/img/d3_pizzo.png" alt=""></div><figcaption>BEFORE · 디자인 일러스트</figcaption></figure><span class="arw">→</span><figure class="dk"><div class="im"><img src="assets/img/r3_pizzo.jpg" alt=""><button class="v3d" type="button" data-d="3" data-n="D3 PIZZO NERO">⟲ 3D 회전 · 확대</button></div><figcaption><b>AFTER</b> · 3D 렌더링(실사 시뮬레이션)</figcaption></figure></div>
     <div>
       <h6 class="lbl">Codici · 적용한 Codes (영감은 앞 장 매핑 참고)</h6>
       <div class="codes-ap rv"><div><b>CODE 02 TRAFORO</b>블랙 로듐 레이스 · 튤레 피어싱</div><div><b>CODE 03 MORBIDEZZA</b>뒷면 체인 링킹 — 천처럼 휨</div><div><b>CODE 05 FORMA</b>로제트 메달리온</div><div><b>CODE 04 CONTRASTO</b>블랙 × 골드 피코트 테두리</div></div>
@@ -931,7 +951,7 @@ section.dark{background:var(--ink);color:#fff}
 <section class="s" id="d4">
   <div class="head"><span class="lbl">IV · Design 04 — 디자인 강수빈 26102180</span><h2>CORVO · 밤의 까마귀 브로치 &amp; 백참</h2></div>
   <div class="ds v2">
-    <div class="ba rv"><figure><div class="im"><img src="assets/img/d4_corvo.png" alt=""></div><figcaption>BEFORE · 디자인 일러스트</figcaption></figure><span class="arw">→</span><figure class="dk"><div class="im"><img src="assets/img/r4_corvo.jpg" alt=""></div><figcaption><b>AFTER</b> · 3D 렌더링(실사 시뮬레이션)</figcaption></figure></div>
+    <div class="ba rv"><figure><div class="im"><img src="assets/img/d4_corvo.png" alt=""></div><figcaption>BEFORE · 디자인 일러스트</figcaption></figure><span class="arw">→</span><figure class="dk"><div class="im"><img src="assets/img/r4_corvo.jpg" alt=""><button class="v3d" type="button" data-d="4" data-n="D4 CORVO">⟲ 3D 회전 · 확대</button></div><figcaption><b>AFTER</b> · 3D 렌더링(실사 시뮬레이션)</figcaption></figure></div>
     <div>
       <h6 class="lbl">Codici · 적용한 Codes (영감은 앞 장 매핑 참고)</h6>
       <div class="codes-ap rv"><div><b>CODE 01 INCISIONE</b>세그리나토 깃털</div><div><b>CODE 05 FORMA</b>퍼리 동물의 전통</div><div><b>CODE 04 CONTRASTO</b>옥시다이즈드 실버 × 옐로우 버메일</div></div>
@@ -1077,6 +1097,7 @@ section.dark{background:var(--ink);color:#fff}
   secs.forEach(s=>io.observe(s));
   function go(i){i=Math.max(0,Math.min(total-1,i));secs[i].scrollIntoView({behavior:'smooth'});}
   addEventListener('keydown',e=>{
+    if(document.body.classList.contains('v3d-open'))return;
     if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1);}
     else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1);}
     else if(e.key==='Home'){go(0)} else if(e.key==='End'){go(total-1)}
@@ -1103,6 +1124,34 @@ section.dark{background:var(--ink);color:#fff}
   let auto=setInterval(()=>{const i=[...tn.children].findIndex(b=>b.classList.contains('on'));if(cur===secs.indexOf(document.getElementById('tl')))show((i+1)%T.length);},4500);
   tn.addEventListener('click',()=>{clearInterval(auto)});
 })();
+</script>
+<div id="v3m" role="dialog" aria-modal="true" aria-label="3D 뷰어">
+  <div class="stage"></div>
+  <div class="ld">3D 모델 불러오는 중…</div>
+  <div class="bar"><div class="t"><small>3D VIEWER · 실시간 렌더링(팀 제작 모델)</small><span></span></div>
+    <button type="button" data-a="spin" class="on">자동 회전</button><button type="button" data-a="in">＋</button><button type="button" data-a="out">－</button><button type="button" data-a="reset">처음 시점</button><button type="button" data-a="close">닫기 ✕</button></div>
+  <div class="hint">드래그 = 회전 · 휠 / 핀치 = 확대·축소 · ESC = 닫기</div>
+</div>
+<script type="module">
+const m=document.getElementById('v3m'), st=m.querySelector('.stage'), ld=m.querySelector('.ld'), spinB=m.querySelector('[data-a=spin]');
+let mod=null, view=null, opener=null;
+async function open(d,name,btn){
+  opener=btn; document.body.classList.add('v3d-open'); m.querySelector('.t span').textContent=name;
+  ld.textContent='3D 모델 불러오는 중…'; ld.style.display='flex'; spinB.classList.add('on');
+  try{
+    mod=mod||await import('./assets/js/notturno3d.js');
+    await new Promise(r=>setTimeout(r,60));
+    if(!document.body.classList.contains('v3d-open'))return;
+    if(view)view.dispose();
+    view=mod.mount(st,d); view.onSpin(on=>spinB.classList.toggle('on',on));
+    ld.style.display='none'; m.querySelector('[data-a=close]').focus();
+  }catch(e){console.error(e); ld.textContent='3D 뷰어를 불러오지 못했습니다 — 인터넷 연결(WebGL)을 확인하세요';}
+}
+function close(){if(view){view.dispose();view=null;} document.body.classList.remove('v3d-open'); if(opener)opener.focus();}
+document.querySelectorAll('.v3d').forEach(b=>b.addEventListener('click',()=>open(+b.dataset.d,b.dataset.n,b)));
+m.querySelector('.bar').addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a; if(!a)return;
+  if(a==='close')close(); else if(view){ if(a==='spin')view.spin(!view.spinning); if(a==='reset')view.reset(); if(a==='in')view.zoom(.8); if(a==='out')view.zoom(1.25);} });
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('v3d-open'))close();});
 </script>
 </body>
 </html>
