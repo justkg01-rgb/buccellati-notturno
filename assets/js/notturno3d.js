@@ -410,6 +410,99 @@ export function mount(el, D) {
     return {target:new THREE.Vector3(2,-.5,0),dist:132,fov:30,up:8};
   }
 
+  /* =========================================================
+     D5 — gothic invitation for Strategy 01 "Notte in Atelier"
+     black cotton card, raised gold foil, gilded edges, garnet wax seal
+     ========================================================= */
+  function buildD5(){
+    renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMappingExposure=.78;
+    scene.environmentIntensity=.55;fill.intensity=.25;rim.intensity=.7;
+    key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-110,right:110,top:110,bottom:-110,near:1,far:600});
+    key.shadow.camera.updateProjectionMatrix();key.shadow.bias=-.0004;key.shadow.radius=6;
+    const candle=new THREE.PointLight(0xffa85a,1.6,0,0);candle.position.set(-70,60,45);scene.add(candle);
+    const FOIL='#e6c47c', SER='"Felix Titling","Times New Roman",serif', BL='"Old English Text MT","Times New Roman",serif', KO='"HANBatang","Batang","바탕",serif';
+    const CW=1400,CH=1960;
+    const arch=(g,l,r,R,spring,bottom)=>{const cx=(l+r)/2,ap=spring-Math.sqrt(R*R-Math.pow((r-l)/2-R,2));
+      const a1=Math.atan2(ap-spring,cx-(l+R)), a2=Math.atan2(ap-spring,cx-(r-R));
+      g.beginPath();g.moveTo(l,bottom);g.lineTo(l,spring);g.arc(l+R,spring,R,Math.PI,a1,false);g.arc(r-R,spring,R,a2,0,false);g.lineTo(r,bottom);g.closePath();g.stroke();return ap;};
+    const quatre=(g,x,y,r,lw)=>{g.lineWidth=lw;for(let k=0;k<4;k++){const a=k*Math.PI/2;g.beginPath();g.arc(x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62,r*.5,0,Math.PI*2);g.stroke();}};
+    const rose=(g,x,y,R)=>{g.lineWidth=5;g.beginPath();g.arc(x,y,R,0,Math.PI*2);g.stroke();g.lineWidth=2.5;g.beginPath();g.arc(x,y,R*.9,0,Math.PI*2);g.stroke();
+      for(let k=0;k<8;k++){const a=k*Math.PI/4;g.lineWidth=3;g.beginPath();g.arc(x+Math.cos(a)*R*.56,y+Math.sin(a)*R*.56,R*.28,0,Math.PI*2);g.stroke();
+        g.lineWidth=2;g.beginPath();g.moveTo(x+Math.cos(a+Math.PI/8)*R*.36,y+Math.sin(a+Math.PI/8)*R*.36);g.lineTo(x+Math.cos(a+Math.PI/8)*R*.9,y+Math.sin(a+Math.PI/8)*R*.9);g.stroke();}
+      quatre(g,x,y,R*.3,3);g.beginPath();g.arc(x,y,R*.06,0,Math.PI*2);g.fill();};
+    const rule=(g,y,half)=>{const cx=CW/2;g.lineWidth=2;g.beginPath();g.moveTo(cx-half,y);g.lineTo(cx-26,y);g.moveTo(cx+26,y);g.lineTo(cx+half,y);g.stroke();
+      g.beginPath();g.moveTo(cx,y-14);g.lineTo(cx+14,y);g.lineTo(cx,y+14);g.lineTo(cx-14,y);g.closePath();g.fill();};
+    const text=(g,t,y,font,sp=0)=>{g.font=font;g.letterSpacing=sp+'px';g.textAlign='center';g.textBaseline='alphabetic';g.fillText(t,CW/2+sp/2,y);};
+    function draw(g,w,h,mode){
+      const P={map:['#0a090b',FOIL],metal:['#000','#fff'],rough:['#d2d2d2','#363636'],bump:['#000','#fff']}[mode];
+      g.fillStyle=P[0];g.fillRect(0,0,w,h);
+      if(mode!=='metal'){const id=g.getImageData(0,0,w,h),d=id.data,amp={map:8,bump:60,rough:22}[mode];
+        for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*amp;d[i]+=n;d[i+1]+=n;d[i+2]+=n;}g.putImageData(id,0,0);}
+      g.strokeStyle=P[1];g.fillStyle=P[1];g.lineCap='round';g.lineJoin='round';
+      g.lineWidth=5;g.strokeRect(44,44,w-88,h-88);g.lineWidth=2;g.strokeRect(64,64,w-128,h-128);
+      for(const [x,y] of [[64,64],[w-64,64],[64,h-64],[w-64,h-64]])quatre(g,x,y,30,2.5);
+      g.lineWidth=4;arch(g,150,w-150,700,900,h-150);g.lineWidth=2;const ap=arch(g,172,w-172,678,900,h-172);
+      // finial + crockets on the arch
+      g.beginPath();g.moveTo(w/2,ap-118);g.lineTo(w/2,ap-60);g.stroke();quatre(g,w/2,ap-128,28,2.5);
+      rose(g,w/2,520,168);
+      text(g,'BUCCELLATI',805,'400 66px '+SER,24);
+      rule(g,858,250);
+      text(g,'La invita a',940,'italic 46px "Times New Roman",serif');
+      text(g,'Notte in Atelier',1088,'132px '+BL);
+      text(g,'밤의 아틀리에에 당신을 초대합니다',1176,'48px '+KO,2);
+      rule(g,1244,330);
+      text(g,'SABATO · 30 OTTOBRE · MMXXVII',1328,'400 40px '+SER,8);
+      text(g,'2027. 10. 30 (토)  19:00 — 23:00',1392,'40px '+KO);
+      text(g,'갤러리아 명품관 EAST · 부첼라티 살롱',1452,'40px '+KO);
+      rule(g,1514,190);
+      text(g,'DRESS CODE — NERO',1590,'400 32px '+SER,10);
+      text(g,'촛불 아래 장인 시연 · 고딕 디너 · Su Misura 1:1',1646,'31px '+KO);
+      text(g,'R.S.V.P.  ·  초대인 1인 + 동반 1인  ·  N° 031 / 480',1742,'27px '+KO,1);
+    }
+    const T={};for(const m of ['map','metal','rough','bump']){T[m]=canvasTex(CW,CH,(g,w,h)=>draw(g,w,h,m));T[m].wrapS=T[m].wrapT=THREE.ClampToEdgeWrapping;T[m].anisotropy=16;}
+    T.map.colorSpace=THREE.SRGBColorSpace;
+    const face=new THREE.MeshPhysicalMaterial({color:'#ffffff',map:T.map,metalnessMap:T.metal,metalness:1,roughnessMap:T.rough,roughness:1,bumpMap:T.bump,bumpScale:.7,envMapIntensity:1.05,specularIntensity:.35});
+    const paperBump=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#808080';g.fillRect(0,0,w,h);const id=g.getImageData(0,0,w,h),d=id.data;for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*70;d[i]+=n;d[i+1]+=n;d[i+2]+=n;}g.putImageData(id,0,0);});
+    paperBump.repeat.set(4,4);
+    const paper=new THREE.MeshPhysicalMaterial({color:'#08080a',roughness:.86,bumpMap:paperBump,bumpScale:.6,sheen:.3,sheenColor:new THREE.Color('#1c1a22'),envMapIntensity:.4});
+    const edge=new THREE.MeshPhysicalMaterial({color:GOLD,metalness:1,roughness:.2,envMapIntensity:1.3});
+    // velvet table
+    const vel=canvasTex(1024,1024,(g,w,h)=>{g.fillStyle='#808080';g.fillRect(0,0,w,h);const id=g.getImageData(0,0,w,h),d=id.data;for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*90;d[i]+=n;d[i+1]+=n;d[i+2]+=n;}g.putImageData(id,0,0);});
+    vel.repeat.set(10,10);
+    const table=add(new THREE.PlaneGeometry(700,700),new THREE.MeshPhysicalMaterial({color:'#0d0a0b',roughness:.95,bumpMap:vel,bumpScale:.35,sheen:1,sheenColor:new THREE.Color('#3a1820'),sheenRoughness:.5,envMapIntensity:.3}));
+    table.receiveShadow=true;
+    // envelope + closed flap
+    const env=new THREE.Group();root.add(env);env.position.set(23,12,0);env.rotation.z=-.13;
+    const eb=add(new THREE.BoxGeometry(66,47,.5),paper,env);eb.position.z=.25;eb.castShadow=eb.receiveShadow=true;
+    const fs=new THREE.Shape();fs.moveTo(-33,23.5);fs.lineTo(33,23.5);fs.lineTo(2,-3);fs.quadraticCurveTo(0,-4.6,-2,-3);fs.closePath();
+    const fl=add(new THREE.ExtrudeGeometry(fs,{depth:.12,bevelEnabled:true,bevelThickness:.06,bevelSize:.08,bevelSegments:2}),paper,env);fl.position.z=.52;fl.castShadow=fl.receiveShadow=true;
+    const lin=[new THREE.Vector3(-32.4,23.1,.72),new THREE.Vector3(1.6,-2.7,.72)],lin2=[new THREE.Vector3(32.4,23.1,.72),new THREE.Vector3(-1.6,-2.7,.72)];
+    tube(lin,.16,edge,false,8,env);tube(lin2,.16,edge,false,8,env);
+    // garnet wax seal on the flap tip
+    const seal=new THREE.Group();env.add(seal);seal.position.set(0,-3.2,.7);seal.rotation.z=.4;
+    const wax=new THREE.MeshPhysicalMaterial({color:'#3e040c',roughness:.3,clearcoat:.7,clearcoatRoughness:.18,sheen:.15,sheenColor:new THREE.Color('#b8243a')});
+    const blob=new THREE.SphereGeometry(1,72,24),bp=blob.attributes.position;
+    for(let i=0;i<bp.count;i++){const x=bp.getX(i),y=bp.getY(i),a=Math.atan2(y,x),k=1+.07*Math.sin(5*a+1)+.05*Math.sin(9*a+2.3)+.03*Math.sin(17*a+.4);bp.setXY(i,x*k,y*k);}
+    blob.computeVertexNormals();const bm=add(blob,wax,seal);bm.scale.set(6.1,6.1,1.0);bm.castShadow=true;
+    const em=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);g.strokeStyle=g.fillStyle='#fff';g.lineCap='round';
+      g.lineWidth=14;g.beginPath();g.arc(256,256,226,0,Math.PI*2);g.stroke();
+      for(let k=0;k<8;k++){const a=k*Math.PI/4;g.lineWidth=9;g.beginPath();g.arc(256+Math.cos(a)*128,256+Math.sin(a)*128,58,0,Math.PI*2);g.stroke();}
+      g.font='bold 150px "Felix Titling",serif';g.textAlign='center';g.textBaseline='middle';g.fillText('B',256,266);});
+    em.wrapS=em.wrapT=THREE.ClampToEdgeWrapping;
+    const stampTop=new THREE.MeshPhysicalMaterial({color:'#45050e',roughness:.42,clearcoat:.45,clearcoatRoughness:.3,bumpMap:em,bumpScale:3});
+    const st=add(new THREE.CylinderGeometry(4.3,4.5,.7,96),[wax,stampTop,wax],seal);st.rotation.x=Math.PI/2;st.position.z=.95;st.castShadow=true;
+    // the card, gilded edges
+    const card=add(new THREE.BoxGeometry(44,61.6,.45),[edge,edge,edge,edge,face,paper]);card.position.set(-9,-3,1.35);card.rotation.z=.075;card.castShadow=card.receiveShadow=true;
+    // scattered velvet rose petals
+    const petal=new THREE.MeshPhysicalMaterial({color:'#2c0308',roughness:.62,sheen:1,sheenColor:new THREE.Color('#7a1226'),envMapIntensity:.5,sheenRoughness:.45,side:THREE.DoubleSide});
+    const pg=vaneGeo('round',-.5,.45,10,14);const pr=rng(77);
+    for(const [x,y,a,L] of [[-44,26,.6,7],[-40,-30,2.2,6.2],[-50,-4,3.6,5.4],[50,-26,1.2,6.6],[60,36,4.4,5.8],[8,-42,5.1,6],[-24,34,2.8,5.2],[38,-38,.2,5]]){
+      const m=new THREE.Mesh(pg,petal);m.applyMatrix4(vaneM(new THREE.Vector3(x,y,.5+pr()*.6),new THREE.Vector3(Math.cos(a),Math.sin(a),.25),new THREE.Vector3(.1*(pr()-.5),.1*(pr()-.5),1),L,L*.85));
+      root.add(m);m.castShadow=true;}
+    root.rotation.set(-.5,0,0);
+    return {target:new THREE.Vector3(8,-2,0),dist:188,fov:30,up:-6};
+  }
+
   const cfg = [null, buildD1, buildD2, buildD3, buildD4][D]();
   const cam = new THREE.PerspectiveCamera(cfg.fov, W / H, 1, 4000);
   cam.position.set(cfg.target.x, cfg.target.y + cfg.up, cfg.target.z + cfg.dist);
